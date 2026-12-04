@@ -4,7 +4,6 @@ Created on Wed Dec  2 09:19:37 2026
 
 @author: castelf
 """
-from collections import Counter
 import itertools as it
 
 with open('C:\\Users\castelf\Documents\GitHub\AoC\\2026\day2.txt','r') as f: program = f.read()
@@ -27,5 +26,4 @@ while cpt < len(program):
 
 print("Part 1:", distance)
 
-count = Counter(program)
-print("Part 2:", sum([6*int(x) for x in count.values()]) - 5)
+print("Part 2:", 6 * len(program) - 5)
