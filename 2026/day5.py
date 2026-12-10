@@ -11,24 +11,16 @@ import itertools as it
 
 with open('C:\\Users\castelf\Documents\GitHub\AoC\\2026\day5.txt','r') as f: program = f.read().split(' ')
 
-#program = '[9] [*9] [/2] [1->9] [oct] [bksp]'.split(' ')
+program = '[9] [*9] [/2] [1->9] [oct] [bksp]'.split(' ')
 
 def backupspace():
     global res
-    if res > 0:
-        res //= 10
+    res //= 10
 
-# def octal():
-#     global res
-#     if len(res) > 0:
-#         b = bin(int(res))[2:]
-#         if len(b) % 3 != 0: b = b.zfill(len(b) + 3 - (len(b) % 3))
-#         res=''.join(str(int(b[n:n+3], 2)) for n in range(0,len(b),3))
 
 def octal():
     global res
-    if res > 0:
-        res = int(oct(res)[2:])
+    res = int(oct(res)[2:])
 
 def add_num(n):
     global res
@@ -68,10 +60,19 @@ for r in range(1,4):
         for s in seq: s()
         resultat.add(res)
 
-
 print("Part 1:", sum(resultat))
 
+resultat = set()
+for r in range(1,50):
+    for seq in it.product(buttons, repeat=r):
+        res=0
+        for s in seq:
+            s()
+            if res > 9999:
+                break
+        resultat.add(res)
 
+print("Part 2:", sum(resultat))
 
 # from collections import deque
 # with open('C:\\Users\castelf\Documents\GitHub\AoC\\2026\day5.txt','r') as f: D = f.read().strip()
